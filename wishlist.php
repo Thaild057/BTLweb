@@ -176,6 +176,9 @@
       <symbol id="minus" viewBox="0 0 24 24">
         <path fill="currentColor" d="M19 11H5a1 1 0 0 0 0 2h14a1 1 0 0 0 0-2Z"/>
       </symbol>
+      <symbol id="user" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M15.71 12.71a6 6 0 1 0-7.42 0a10 10 0 0 0-6.22 8.18a1 1 0 0 0 2 .22a8 8 0 0 1 15.9 0a1 1 0 0 0 1 .89h.11a1 1 0 0 0 .88-1.1a10 10 0 0 0-6.25-8.19ZM12 12a4 4 0 1 1 4-4a4 4 0 0 1-4 4Z"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -215,7 +218,7 @@
     <div class="container-fluid">
       <div class="row justify-content-between align-items-center w-100">
         <div class="col-auto">
-          <a class="navbar-brand text-white" href="index.html">
+          <a class="navbar-brand text-white" href="index.php">
             <svg width="112" height="45" viewBox="0 0 112 45" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M30 10 H36 V30 H50 V36 H30 V10 Z" fill="#111111" />
               <path d="M52 10 H59 L68 31 L77 10 H84 L71 36 H65 L52 10 Z" fill="#111111" />
@@ -236,28 +239,28 @@
             </div>
             <div class="offcanvas-body">
               <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
-                <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.php">Trang Chủ</a></li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="shop.html" id="dropdownShop"
+                  <a class="nav-link dropdown-toggle" href="shop.php" id="dropdownShop"
                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Cửa Hàng</a>
                   <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownShop">
-                    <li><a href="shop.html" class="dropdown-item item-anchor">Tất Cả Sản Phẩm</a></li>
+                    <li><a href="shop.php" class="dropdown-item item-anchor">Tất Cả Sản Phẩm</a></li>
                     <li><a href="shop.html?category=men" class="dropdown-item item-anchor">Đồ Nam</a></li>
                     <li><a href="shop.html?category=women" class="dropdown-item item-anchor">Đồ Nữ</a></li>
                     <li><a href="shop.html?category=accessories" class="dropdown-item item-anchor">Phụ Kiện</a></li>
                   </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                <li class="nav-item"><a class="nav-link" href="about.html">Về Chúng Tôi</a></li>
-                <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.php">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.php">Về Chúng Tôi</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.php">Liên Hệ</a></li>
               </ul>
             </div>
           </div>
         </div>
         <div class="col-3 col-lg-auto">
-          <ul class="list-unstyled d-flex m-0">
+          <ul class="list-unstyled d-flex m-0 align-items-center">
             <li class="d-none d-lg-block">
-              <a href="wishlist.html" class="text-uppercase mx-3" style="color:#e74c3c;font-weight:600;">
+              <a href="wishlist.php" class="text-uppercase mx-3" style="color:#e74c3c;font-weight:600;">
                 Yêu thích <span class="wishlist-count">(0)</span>
               </a>
             </li>
@@ -266,8 +269,11 @@
                 data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">Giỏ hàng <span class="cart-count">(0)</span>
               </a>
             </li>
+            <li class="d-none d-lg-block">
+              <a href="login.php" class="text-uppercase mx-3" id="navbar-login-btn">Đăng nhập</a>
+            </li>
             <li class="d-lg-none">
-              <a href="wishlist.html" class="mx-2" style="color:#e74c3c;">
+              <a href="wishlist.php" class="mx-2" style="color:#e74c3c;">
                 <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#heart"></use></svg>
               </a>
             </li>
@@ -276,6 +282,9 @@
                 aria-controls="offcanvasCart">
                 <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#cart"></use></svg>
               </a>
+            </li>
+            <li class="d-lg-none">
+              <a href="login.php" class="mx-2"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#user"></use></svg></a>
             </li>
             <li class="search-box mx-2">
               <a href="#search" class="search-button"><svg width="24" height="24" viewBox="0 0 24 24">
@@ -293,7 +302,7 @@
     <div class="container">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-2">
-          <li class="breadcrumb-item"><a href="index.html">Trang Chủ</a></li>
+          <li class="breadcrumb-item"><a href="index.php">Trang Chủ</a></li>
           <li class="breadcrumb-item active" aria-current="page">Yêu Thích</li>
         </ol>
       </nav>
@@ -359,11 +368,11 @@
           <div class="footer-menu">
             <h5 class="widget-title text-uppercase mb-4">Liên Kết Nhanh</h5>
             <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
-              <li class="menu-item"><a href="index.html" class="item-anchor">Trang Chủ</a></li>
-              <li class="menu-item"><a href="shop.html" class="item-anchor">Cửa Hàng</a></li>
-              <li class="menu-item"><a href="wishlist.html" class="item-anchor">Yêu Thích</a></li>
-              <li class="menu-item"><a href="blog.html" class="item-anchor">Blog</a></li>
-              <li class="menu-item"><a href="about.html" class="item-anchor">Về Chúng Tôi</a></li>
+              <li class="menu-item"><a href="index.php" class="item-anchor">Trang Chủ</a></li>
+              <li class="menu-item"><a href="shop.php" class="item-anchor">Cửa Hàng</a></li>
+              <li class="menu-item"><a href="wishlist.php" class="item-anchor">Yêu Thích</a></li>
+              <li class="menu-item"><a href="blog.php" class="item-anchor">Blog</a></li>
+              <li class="menu-item"><a href="about.php" class="item-anchor">Về Chúng Tôi</a></li>
             </ul>
           </div>
         </div>
@@ -494,7 +503,7 @@
               </div>
               <h4>Danh sách yêu thích đang trống</h4>
               <p>Hãy khám phá cửa hàng và nhấn biểu tượng ❤ để thêm sản phẩm yêu thích của bạn vào đây.</p>
-              <a href="shop.html" class="btn btn-dark text-uppercase px-5">Khám Phá Sản Phẩm</a>
+              <a href="shop.php" class="btn btn-dark text-uppercase px-5">Khám Phá Sản Phẩm</a>
             </div>
           </div>
         `;
@@ -576,3 +585,4 @@
 </body>
 
 </html>
+

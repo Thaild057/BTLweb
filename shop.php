@@ -1,3 +1,21 @@
+<?php
+session_start();
+require_once 'connect.php';
+
+// Lọc theo category
+$category = trim($_GET['category'] ?? '');
+$allowed = ['men','women','accessories'];
+
+if ($category && in_array($category, $allowed)) {
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE category_name = ? ORDER BY id DESC");
+    $stmt->execute([$category]);
+} else {
+    $category = '';
+    $stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC");
+}
+$products = $stmt->fetchAll();
+$total = count($products);
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -68,6 +86,9 @@
         <path fill="none" stroke="currentColor"
           d="m4.5 13.5l3-7m-3.236 3a2.989 2.989 0 0 1-.764-2V7A3.5 3.5 0 0 1 7 3.5h1A3.5 3.5 0 0 1 11.5 7v.5a3 3 0 0 1-3 3a2.081 2.081 0 0 1-1.974-1.423L6.5 9m1 5.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z" />
       </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="user" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M15.71 12.71a6 6 0 1 0-7.42 0a10 10 0 0 0-6.22 8.18a1 1 0 0 0 2 .22a8 8 0 0 1 15.9 0a1 1 0 0 0 1 .89h.11a1 1 0 0 0 .88-1.1a10 10 0 0 0-6.25-8.19ZM12 12a4 4 0 1 1 4-4a4 4 0 0 1-4 4Z" />
+      </symbol>
     </defs>
   </svg>
 
@@ -105,7 +126,7 @@
     <div class="container-fluid">
       <div class="row justify-content-between align-items-center w-100">
         <div class="col-auto">
-          <a class="navbar-brand text-white" href="index.html">
+          <a class="navbar-brand text-white" href="index.php">
             <svg width="112" height="45" viewBox="0 0 112 45" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M30 10 H36 V30 H50 V36 H30 V10 Z" fill="#111111" />
               <path d="M52 10 H59 L68 31 L77 10 H84 L71 36 H65 L52 10 Z" fill="#111111" />
@@ -126,9 +147,9 @@
             </div>
             <div class="offcanvas-body">
               <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
-                <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.php">Trang Chủ</a></li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle active" href="shop.html" id="dropdownShop"
+                  <a class="nav-link dropdown-toggle active" href="shop.php" id="dropdownShop"
                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Cửa Hàng</a>
                   <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownShop">
                     <li><a href="shop.html?category=all" class="dropdown-item item-anchor">Tất Cả Sản Phẩm</a></li>
@@ -137,21 +158,24 @@
                     <li><a href="shop.html?category=accessories" class="dropdown-item item-anchor">Phụ Kiện</a></li>
                   </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                <li class="nav-item"><a class="nav-link" href="about.html">Về Chúng Tôi</a></li>
-                <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.php">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.php">Về Chúng Tôi</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.php">Liên Hệ</a></li>
               </ul>
             </div>
           </div>
         </div>
         <div class="col-3 col-lg-auto">
-          <ul class="list-unstyled d-flex m-0">
+          <ul class="list-unstyled d-flex m-0 align-items-center">
             <li class="d-none d-lg-block">
-              <a href="wishlist.html" class="text-uppercase mx-3">Yêu thích <span class="wishlist-count">(0)</span></a>
+              <a href="wishlist.php" class="text-uppercase mx-3">Yêu thích <span class="wishlist-count">(0)</span></a>
             </li>
             <li class="d-none d-lg-block">
               <a href="#" class="text-uppercase mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
                 aria-controls="offcanvasCart">Giỏ hàng <span class="cart-count">(0)</span></a>
+            </li>
+            <li class="d-none d-lg-block">
+              <a href="login.php" class="text-uppercase mx-3" id="navbar-login-btn">Đăng nhập</a>
             </li>
             <li class="d-lg-none">
               <a href="#" class="mx-2"><svg width="24" height="24" viewBox="0 0 24 24">
@@ -162,6 +186,11 @@
               <a href="#" class="mx-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
                 aria-controls="offcanvasCart"><svg width="24" height="24" viewBox="0 0 24 24">
                   <use xlink:href="#cart"></use>
+                </svg></a>
+            </li>
+            <li class="d-lg-none">
+              <a href="login.php" class="mx-2"><svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#user"></use>
                 </svg></a>
             </li>
             <li class="search-box mx-2">
@@ -180,7 +209,7 @@
     <div class="container">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-2">
-          <li class="breadcrumb-item"><a href="index.html">Trang Chủ</a></li>
+          <li class="breadcrumb-item"><a href="index.php">Trang Chủ</a></li>
           <li class="breadcrumb-item active" aria-current="page">Cửa Hàng</li>
         </ol>
       </nav>
@@ -264,7 +293,7 @@
 
           <!-- Toolbar -->
           <div class="shop-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <span class="product-count">Hiển thị 10 sản phẩm</span>
+            <span class="product-count">Hiển thị <?= $total ?> sản phẩm</span>
             <div class="d-flex align-items-center gap-3">
               <select id="sort-select" class="form-select form-select-sm" style="width:auto;">
                 <option>Mặc định</option>
@@ -276,337 +305,49 @@
             </div>
           </div>
 
-          <!-- Products -->
+          <!-- Products từ Database -->
           <div class="row product-grid">
 
-            <!-- Product 1 -->
-            <div class="col-sm-6 col-lg-4" data-category="women">
+            <?php if (empty($products)): ?>
+            <div class="col-12 text-center py-5">
+              <p class="text-muted">Không tìm thấy sản phẩm nào.</p>
+            </div>
+            <?php else: foreach($products as $p): ?>
+            <div class="col-sm-6 col-lg-4" data-category="<?= htmlspecialchars($p['category_name']) ?>">
               <div class="product-item image-zoom-effect">
                 <div class="image-holder">
+                  <?php if ($p['old_price']): ?>
                   <span class="badge-sale">Sale</span>
-                  <a href="product.html"><img src="images/product-item-4.jpg" alt="Áo Khoác Coach Denim"
-                      class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
+                  <?php endif; ?>
+                  <a href="product.php?id=<?= $p['id'] ?>">
+                    <img src="<?= htmlspecialchars($p['image_url']) ?>" alt="<?= htmlspecialchars($p['name']) ?>" class="img-fluid">
+                  </a>
+                  <a href="#" class="btn-wishlist" data-pid="<?= $p['id'] ?>">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#heart"></use></svg>
+                  </a>
                   <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
                 </div>
                 <div class="product-content mt-3">
                   <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
+                    <?php for($s=0;$s<5;$s++): ?>
+                    <svg width="13" height="13" viewBox="0 0 15 15"><use xlink:href="#star-solid"></use></svg>
+                    <?php endfor; ?>
                   </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Áo Khoác Coach Denim</a></h5>
-                  <div class="price"><span class="old-price">$120.00</span> $95.00</div>
+                  <h5 class="text-uppercase fs-6 mb-1">
+                    <a href="product.php?id=<?= $p['id'] ?>"><?= htmlspecialchars($p['name']) ?></a>
+                  </h5>
+                  <div class="price">
+                    <?php if ($p['old_price']): ?>
+                    <span class="old-price"><?= number_format($p['old_price'],0,',','.') ?>đ</span>
+                    <?php endif; ?>
+                    <?= number_format($p['price'],0,',','.') ?>đ
+                  </div>
                 </div>
               </div>
             </div>
+            <?php endforeach; endif; ?>
 
-            <!-- Product 2 -->
-            <div class="col-sm-6 col-lg-4" data-category="men">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <span class="badge-new">Mới</span>
-                  <a href="product.html"><img src="images/product-item-3.jpg" alt="Quần Skate Denim Cổ Điển"
-                      class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Quần Skate Denim Cổ Điển</a></h5>
-                  <div class="price">$55.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 3 -->
-            <div class="col-sm-6 col-lg-4" data-category="women">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <a href="product.html"><img src="images/product-item-5.jpg" alt="Áo Cổ Tròn Tay Dài In Gradient"
-                      class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Áo Cổ Tròn Tay Dài In Gradient</a></h5>
-                  <div class="price">$65.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 4 -->
-            <div class="col-sm-6 col-lg-4" data-category="women">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <span class="badge-sale">Sale</span>
-                  <a href="product.html"><img src="images/product-item-6.jpg" alt="Áo Thun In Monogram Gradient"
-                      class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Áo Thun In Monogram Gradient</a></h5>
-                  <div class="price"><span class="old-price">$75.00</span> $50.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 5 -->
-            <div class="col-sm-6 col-lg-4" data-category="men">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <span class="badge-new">Mới</span>
-                  <a href="product.html"><img src="images/product-item-9.jpg" alt="Áo Track Nylon 2 Mặt"
-                      class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Áo Track Nylon 2 Mặt</a></h5>
-                  <div class="price">$70.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 6 -->
-            <div class="col-sm-6 col-lg-4" data-category="women">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <a href="product.html"><img src="images/product-item-10.jpg" alt="Áo Cổ Tròn Tay Ngắn Chữ Ký"
-                      class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Áo Cổ Tròn Tay Ngắn Chữ Ký</a></h5>
-                  <div class="price">$70.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 7 -->
-            <div class="col-sm-6 col-lg-4" data-category="men">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <span class="badge-sale">Sale</span>
-                  <a href="product.html"><img src="images/product-item-1.jpg" alt="Sản phẩm" class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Áo Khoác Đường Chỉ Nổi Bật</a></h5>
-                  <div class="price"><span class="old-price">$90.00</span> $72.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 8 -->
-            <div class="col-sm-6 col-lg-4" data-category="women">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <a href="product.html"><img src="images/product-item-2.jpg" alt="Sản phẩm" class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Quần Jean Đường Chỉ Nổi Bật</a></h5>
-                  <div class="price">$85.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 9 -->
-            <div class="col-sm-6 col-lg-4" data-category="women">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <span class="badge-new">Mới</span>
-                  <a href="product.html"><img src="images/product-item-7.jpg" alt="Sản phẩm" class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Túi Christopher Messenger</a></h5>
-                  <div class="price">$78.00</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 10 -->
-            <div class="col-sm-6 col-lg-4" data-category="accessories">
-              <div class="product-item image-zoom-effect">
-                <div class="image-holder">
-                  <a href="product.html"><img src="images/product-item-8.jpg" alt="Sản phẩm" class="img-fluid"></a>
-                  <a href="#" class="btn-wishlist"><svg width="18" height="18" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg></a>
-                  <div class="add-to-cart-overlay">Thêm vào giỏ hàng</div>
-                </div>
-                <div class="product-content mt-3">
-                  <div class="star-rating mb-1">
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                    <svg width="13" height="13" viewBox="0 0 15 15">
-                      <use xlink:href="#star-solid"></use>
-                    </svg>
-                  </div>
-                  <h5 class="text-uppercase fs-6 mb-1"><a href="product.html">Nước Hoa Imagination</a></h5>
-                  <div class="price">$110.00</div>
-                </div>
-              </div>
-            </div>
-
+          </div><!-- end row product-grid -->
           </div><!-- end row product-grid -->
 
           <!-- Pagination -->
@@ -669,11 +410,11 @@
           <div class="footer-menu">
             <h5 class="widget-title text-uppercase mb-4">Liên Kết Nhanh</h5>
             <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
-              <li class="menu-item"><a href="index.html" class="item-anchor">Trang Chủ</a></li>
-              <li class="menu-item"><a href="shop.html" class="item-anchor">Cửa Hàng</a></li>
-              <li class="menu-item"><a href="blog.html" class="item-anchor">Blog</a></li>
-              <li class="menu-item"><a href="about.html" class="item-anchor">Về Chúng Tôi</a></li>
-              <li class="menu-item"><a href="contact.html" class="item-anchor">Liên Hệ</a></li>
+              <li class="menu-item"><a href="index.php" class="item-anchor">Trang Chủ</a></li>
+              <li class="menu-item"><a href="shop.php" class="item-anchor">Cửa Hàng</a></li>
+              <li class="menu-item"><a href="blog.php" class="item-anchor">Blog</a></li>
+              <li class="menu-item"><a href="about.php" class="item-anchor">Về Chúng Tôi</a></li>
+              <li class="menu-item"><a href="contact.php" class="item-anchor">Liên Hệ</a></li>
             </ul>
           </div>
         </div>
@@ -741,7 +482,7 @@
       if (!pid) return;
 
       // Sửa tất cả link sản phẩm
-      col.querySelectorAll('a[href="product.html"]').forEach(a => {
+      col.querySelectorAll('a[href="product.php"]').forEach(a => {
         a.href = 'product.html?id=' + pid;
       });
 
@@ -884,3 +625,5 @@
 </body>
 
 </html>
+
+

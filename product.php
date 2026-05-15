@@ -1,3 +1,15 @@
+<?php
+session_start();
+require_once 'connect.php';
+
+$id = (int)($_GET['id'] ?? 0);
+$product = null;
+if ($id > 0) {
+    $st = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+    $st->execute([$id]);
+    $product = $st->fetch();
+}
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -35,6 +47,7 @@
     <symbol xmlns="http://www.w3.org/2000/svg" id="youtube" viewBox="0 0 15 15"><path fill="currentColor" d="m1.61 12.738l-.104.489l.105-.489Zm11.78 0l.104.489l-.105-.489Zm0-10.476l.104-.489l-.105.489Zm-11.78 0l.106.489l-.105-.489ZM6.5 5.5l.277-.416A.5.5 0 0 0 6 5.5h.5Zm0 4H6a.5.5 0 0 0 .777.416L6.5 9.5Zm3-2l.277.416a.5.5 0 0 0 0-.832L9.5 7.5Z" /></symbol>
     <symbol xmlns="http://www.w3.org/2000/svg" id="pinterest" viewBox="0 0 15 15"><path fill="none" stroke="currentColor" d="m4.5 13.5l3-7m-3.236 3a2.989 2.989 0 0 1-.764-2V7A3.5 3.5 0 0 1 7 3.5h1A3.5 3.5 0 0 1 11.5 7v.5a3 3 0 0 1-3 3a2.081 2.081 0 0 1-1.974-1.423L6.5 9m1 5.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z" /></symbol>
     <symbol xmlns="http://www.w3.org/2000/svg" id="trash" viewBox="0 0 24 24"><path fill="currentColor" d="M10 18a1 1 0 0 0 1-1v-6a1 1 0 0 0-2 0v6a1 1 0 0 0 1 1ZM20 6h-4V5a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1H4a1 1 0 0 0 0 2h1v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8h1a1 1 0 0 0 0-2ZM10 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1h-4Zm7 14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8h10Zm-3-1a1 1 0 0 0 1-1v-6a1 1 0 0 0-2 0v6a1 1 0 0 0 1 1Z" /></symbol>
+    <symbol xmlns="http://www.w3.org/2000/svg" id="user" viewBox="0 0 24 24"><path fill="currentColor" d="M15.71 12.71a6 6 0 1 0-7.42 0a10 10 0 0 0-6.22 8.18a1 1 0 0 0 2 .22a8 8 0 0 1 15.9 0a1 1 0 0 0 1 .89h.11a1 1 0 0 0 .88-1.1a10 10 0 0 0-6.25-8.19ZM12 12a4 4 0 1 1 4-4a4 4 0 0 1-4 4Z" /></symbol>
   </defs>
 </svg>
 
@@ -62,7 +75,7 @@
   <div class="container-fluid">
     <div class="row justify-content-between align-items-center w-100">
       <div class="col-auto">
-        <a class="navbar-brand text-white" href="index.html">
+        <a class="navbar-brand text-white" href="index.php">
           <svg width="112" height="45" viewBox="0 0 112 45" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M30 10 H36 V30 H50 V36 H30 V10 Z" fill="#111111"/>
             <path d="M52 10 H59 L68 31 L77 10 H84 L71 36 H65 L52 10 Z" fill="#111111"/>
@@ -80,36 +93,42 @@
           </div>
           <div class="offcanvas-body">
             <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
-              <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.php">Trang Chủ</a></li>
               <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle active" href="shop.html" id="dropdownShop" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Cửa Hàng</a>
+                <a class="nav-link dropdown-toggle active" href="shop.php" id="dropdownShop" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Cửa Hàng</a>
                 <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownShop">
-                  <li><a href="shop.html" class="dropdown-item item-anchor">Tất Cả Sản Phẩm</a></li>
+                  <li><a href="shop.php" class="dropdown-item item-anchor">Tất Cả Sản Phẩm</a></li>
                   <li><a href="shop.html?category=men" class="dropdown-item item-anchor">Đồ Nam</a></li>
                   <li><a href="shop.html?category=women" class="dropdown-item item-anchor">Đồ Nữ</a></li>
                   <li><a href="shop.html?category=accessories" class="dropdown-item item-anchor">Phụ Kiện</a></li>
                 </ul>
               </li>
-              <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-              <li class="nav-item"><a class="nav-link" href="about.html">Về Chúng Tôi</a></li>
-              <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+              <li class="nav-item"><a class="nav-link" href="blog.php">Blog</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.php">Về Chúng Tôi</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.php">Liên Hệ</a></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="col-3 col-lg-auto">
-        <ul class="list-unstyled d-flex m-0">
+        <ul class="list-unstyled d-flex m-0 align-items-center">
           <li class="d-none d-lg-block">
-            <a href="wishlist.html" class="text-uppercase mx-3">Yêu thích <span class="wishlist-count">(0)</span></a>
+            <a href="wishlist.php" class="text-uppercase mx-3">Yêu thích <span class="wishlist-count">(0)</span></a>
           </li>
           <li class="d-none d-lg-block">
             <a href="#" class="text-uppercase mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">Giỏ hàng <span class="cart-count">(0)</span></a>
+          </li>
+          <li class="d-none d-lg-block">
+            <a href="login.php" class="text-uppercase mx-3" id="navbar-login-btn">Đăng nhập</a>
           </li>
           <li class="d-lg-none">
             <a href="#" class="mx-2"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#heart"></use></svg></a>
           </li>
           <li class="d-lg-none">
             <a href="#" class="mx-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#cart"></use></svg></a>
+          </li>
+          <li class="d-lg-none">
+            <a href="login.php" class="mx-2"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#user"></use></svg></a>
           </li>
           <li class="search-box mx-2"><a href="#search" class="search-button"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#search"></use></svg></a></li>
         </ul>
@@ -123,26 +142,75 @@
   <div class="container">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-2">
-        <li class="breadcrumb-item"><a href="index.html">Trang Chủ</a></li>
-        <li class="breadcrumb-item"><a href="shop.html">Cửa Hàng</a></li>
-        <li class="breadcrumb-item active" id="breadcrumb-product">Sản Phẩm</li>
+        <li class="breadcrumb-item"><a href="index.php">Trang Chủ</a></li>
+        <li class="breadcrumb-item"><a href="shop.php">Cửa Hàng</a></li>
+        <li class="breadcrumb-item active" id="breadcrumb-product">
+          <?= $product ? htmlspecialchars($product['name']) : 'Sản Phẩm' ?>
+        </li>
       </ol>
     </nav>
   </div>
 </section>
 
-<!-- Product Detail — sẽ được render bởi JS -->
+<!-- Product Detail -->
 <section class="single-product py-5" id="product-detail-section">
   <div class="container">
-    <div class="row g-5" id="product-detail-content">
-      <!-- Loading state -->
-      <div class="col-12 text-center py-5">
-        <div class="spinner-border" role="status" style="width:3rem;height:3rem;">
-          <span class="visually-hidden">Đang tải...</span>
+    <?php if (!$product): ?>
+    <div class="col-12 text-center py-5">
+      <h3>Không tìm thấy sản phẩm</h3>
+      <a href="shop.php" class="btn btn-dark mt-3">Quay lại cửa hàng</a>
+    </div>
+    <?php else: ?>
+    <div class="row g-5" id="product-detail-content" data-product-id="<?= $product['id'] ?>">
+      <!-- Gallery -->
+      <div class="col-lg-6">
+        <div class="product-main-image">
+          <img src="<?= htmlspecialchars($product['image_url']) ?>" alt="<?= htmlspecialchars($product['name']) ?>" class="img-fluid w-100">
         </div>
-        <p class="mt-3 text-secondary">Đang tải sản phẩm...</p>
+      </div>
+      <!-- Thông tin sản phẩm -->
+      <div class="col-lg-6">
+        <?php if ($product['old_price']): ?>
+        <span class="product-badge badge-sale-detail">Sale</span>
+        <?php endif; ?>
+        <h1 class="element-title text-uppercase" style="font-size:1.8rem;margin:.5rem 0;"><?= htmlspecialchars($product['name']) ?></h1>
+        <div class="star-rating mb-2">
+          <?php for($s=0;$s<5;$s++): ?><svg width="16" height="16" viewBox="0 0 15 15"><use xlink:href="#star-solid"></use></svg><?php endfor; ?>
+        </div>
+        <div class="product-price mb-4">
+          <?php if ($product['old_price']): ?>
+          <span class="old-price me-2" style="font-size:1.1rem;"><?= number_format($product['old_price'],0,',','.') ?>đ</span>
+          <?php endif; ?>
+          <span class="fw-bold" style="font-size:1.5rem;"><?= number_format($product['price'],0,',','.') ?>đ</span>
+        </div>
+        <p class="mb-4"><?= nl2br(htmlspecialchars($product['description'] ?? '')) ?></p>
+        <div class="product-divider"></div>
+        <!-- Kích cỡ -->
+        <div class="mb-4 mt-3">
+          <div class="size-label">Kích Cỡ:</div>
+          <div class="size-options mt-2" id="size-options">
+            <?php foreach(['S','M','L','XL','XXL'] as $i=>$sz): ?>
+            <button class="size-btn <?= $i===1?'active':'' ?>"><?= $sz ?></button>
+            <?php endforeach; ?>
+          </div>
+        </div>
+        <!-- Số lượng + Thêm giỏ hàng -->
+        <div class="d-flex gap-3 mb-4 flex-wrap">
+          <div class="qty-wrapper product-qty">
+            <button class="qty-btn quantity-left-minus">−</button>
+            <input type="number" id="quantity" class="qty-input" value="1" min="1">
+            <button class="qty-btn quantity-right-plus">+</button>
+          </div>
+          <button class="btn-add-to-cart flex-grow-1" id="btn-add-to-cart">Thêm Vào Giỏ Hàng</button>
+        </div>
+        <div class="product-divider"></div>
+        <table class="table table-borderless table-sm mt-3" style="font-size:.85rem;">
+          <tr><td style="color:#aaa;width:120px;">DANH MỤC</td><td><?= htmlspecialchars($product['category_name'] ?? '---') ?></td></tr>
+          <tr><td style="color:#aaa;">TỒN KHO</td><td><?= (int)$product['stock_quantity'] ?> sản phẩm</td></tr>
+        </table>
       </div>
     </div>
+    <?php endif; ?>
   </div>
 </section>
 
@@ -151,7 +219,7 @@
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 mb-3">
       <h4 class="text-uppercase">Sản Phẩm Liên Quan</h4>
-      <a href="shop.html" class="btn-link">Xem Tất Cả</a>
+      <a href="shop.php" class="btn-link">Xem Tất Cả</a>
     </div>
     <div class="swiper product-swiper open-up">
       <div class="swiper-wrapper d-flex" id="related-products-swiper">
@@ -192,11 +260,11 @@
         <div class="footer-menu">
           <h5 class="widget-title text-uppercase mb-4">Liên Kết Nhanh</h5>
           <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
-            <li class="menu-item"><a href="index.html" class="item-anchor">Trang Chủ</a></li>
-            <li class="menu-item"><a href="shop.html" class="item-anchor">Cửa Hàng</a></li>
-            <li class="menu-item"><a href="blog.html" class="item-anchor">Blog</a></li>
-            <li class="menu-item"><a href="about.html" class="item-anchor">Về Chúng Tôi</a></li>
-            <li class="menu-item"><a href="contact.html" class="item-anchor">Liên Hệ</a></li>
+            <li class="menu-item"><a href="index.php" class="item-anchor">Trang Chủ</a></li>
+            <li class="menu-item"><a href="shop.php" class="item-anchor">Cửa Hàng</a></li>
+            <li class="menu-item"><a href="blog.php" class="item-anchor">Blog</a></li>
+            <li class="menu-item"><a href="about.php" class="item-anchor">Về Chúng Tôi</a></li>
+            <li class="menu-item"><a href="contact.php" class="item-anchor">Liên Hệ</a></li>
           </ul>
         </div>
       </div>
@@ -254,7 +322,7 @@
     document.getElementById('product-detail-content').innerHTML = `
       <div class="col-12 text-center py-5">
         <h3>Không tìm thấy sản phẩm</h3>
-        <a href="shop.html" class="btn btn-dark mt-3">Quay lại cửa hàng</a>
+        <a href="shop.php" class="btn btn-dark mt-3">Quay lại cửa hàng</a>
       </div>`;
     return;
   }
@@ -446,14 +514,14 @@
         <div class="swiper-slide">
           <div class="product-item image-zoom-effect link-effect">
             <div class="image-holder">
-              <a href="product.html?id=${rp.id}"><img src="${rp.images[0]}" alt="${rp.name}" class="product-image img-fluid"></a>
+              <a href="product.php?id=${rp.id}"><img src="${rp.images[0]}" alt="${rp.name}" class="product-image img-fluid"></a>
               <button class="btn-icon btn-wishlist related-wishlist-btn" data-id="${rp.id}"
                 style="color:${WishlistManager.has(rp.id) ? '#e74c3c' : ''};" title="${WishlistManager.has(rp.id) ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}">
                 <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#heart"></use></svg>
               </button>
               <div class="product-content">
-                <h5 class="text-uppercase fs-5 mt-3"><a href="product.html?id=${rp.id}">${rp.name}</a></h5>
-                <a href="product.html?id=${rp.id}" class="text-decoration-none" data-after="Thêm vào giỏ"><span>${priceHtml}</span></a>
+                <h5 class="text-uppercase fs-5 mt-3"><a href="product.php?id=${rp.id}">${rp.name}</a></h5>
+                <a href="product.php?id=${rp.id}" class="text-decoration-none" data-after="Thêm vào giỏ"><span>${priceHtml}</span></a>
               </div>
             </div>
           </div>
@@ -572,3 +640,4 @@
 </script>
 </body>
 </html>
+

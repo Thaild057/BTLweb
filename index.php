@@ -1,3 +1,4 @@
+<?php session_start(); require_once 'connect.php'; ?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -187,7 +188,7 @@
       <div class="row justify-content-between align-items-center w-100">
 
         <div class="col-auto">
-          <a class="navbar-brand text-white" href="index.html">
+          <a class="navbar-brand text-white" href="index.php">
             <svg width="112" height="45" viewBox="0 0 112 45" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M30 10 H36 V30 H50 V36 H30 V10 Z" fill="#111111" />
               <path d="M52 10 H59 L68 31 L77 10 H84 L71 36 H65 L52 10 Z" fill="#111111" />
@@ -212,34 +213,34 @@
             <div class="offcanvas-body">
               <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
                 <li class="nav-item">
-                  <a class="nav-link active" href="index.html">Trang Chủ</a>
+                  <a class="nav-link active" href="index.php">Trang Chủ</a>
                 </li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="shop.html" id="dropdownShop" data-bs-toggle="dropdown"
+                  <a class="nav-link dropdown-toggle" href="shop.php" id="dropdownShop" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false">Cửa Hàng</a>
                   <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownShop">
                     <li>
-                      <a href="shop.html" class="dropdown-item item-anchor">Tất Cả Sản Phẩm</a>
+                      <a href="shop.php" class="dropdown-item item-anchor">Tất Cả Sản Phẩm</a>
                     </li>
                     <li>
-                      <a href="shop.html?category=men" class="dropdown-item item-anchor">Đồ Nam</a>
+                      <a href="shop.php?category=men" class="dropdown-item item-anchor">Đồ Nam</a>
                     </li>
                     <li>
-                      <a href="shop.html?category=women" class="dropdown-item item-anchor">Đồ Nữ</a>
+                      <a href="shop.php?category=women" class="dropdown-item item-anchor">Đồ Nữ</a>
                     </li>
                     <li>
-                      <a href="shop.html?category=accessories" class="dropdown-item item-anchor">Phụ Kiện</a>
+                      <a href="shop.php?category=accessories" class="dropdown-item item-anchor">Phụ Kiện</a>
                     </li>
                   </ul>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="blog.html">Blog</a>
+                  <a class="nav-link" href="blog.php">Blog</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="about.html">Về Chúng Tôi</a>
+                  <a class="nav-link" href="about.php">Về Chúng Tôi</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="contact.html">Liên Hệ</a>
+                  <a class="nav-link" href="contact.php">Liên Hệ</a>
                 </li>
               </ul>
             </div>
@@ -247,16 +248,19 @@
         </div>
 
         <div class="col-3 col-lg-auto">
-          <ul class="list-unstyled d-flex m-0">
+          <ul class="list-unstyled d-flex m-0 align-items-center">
             <li class="d-none d-lg-block">
-              <a href="wishlist.html" class="text-uppercase mx-3">Yêu thích <span class="wishlist-count">(0)</span>
+              <a href="wishlist.php" class="text-uppercase mx-3">Yêu thích <span class="wishlist-count">(0)</span>
               </a>
             </li>
             <li class="d-none d-lg-block">
-              <a href="index.html" class="text-uppercase mx-3" data-bs-toggle="offcanvas"
+              <a href="index.php" class="text-uppercase mx-3" data-bs-toggle="offcanvas"
                 data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">Giỏ hàng <span
                   class="cart-count">(0)</span>
               </a>
+            </li>
+            <li class="d-none d-lg-block">
+              <a href="login.php" class="text-uppercase mx-3" id="navbar-login-btn">Đăng nhập</a>
             </li>
             <li class="d-lg-none">
               <a href="#" class="mx-2">
@@ -270,6 +274,13 @@
                 aria-controls="offcanvasCart">
                 <svg width="24" height="24" viewBox="0 0 24 24">
                   <use xlink:href="#cart"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="d-lg-none">
+              <a href="login.php" class="mx-2">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#user"></use>
                 </svg>
               </a>
             </li>
@@ -303,17 +314,17 @@
             <div class="swiper-slide">
               <div class="banner-item image-zoom-effect">
                 <div class="image-holder">
-                  <a href="product.html?id=11">
+                  <a href="product.php?id=11">
                     <img src="images/banner-image-6.jpg" alt="product" class="img-fluid">
                   </a>
                 </div>
                 <div class="banner-content py-4">
                   <h5 class="element-title text-uppercase">
-                    <a href="product.html?id=11" class="item-anchor">Mũ Lưỡi Trai Monogram Flower Denim</a>
+                    <a href="product.php?id=11" class="item-anchor">Mũ Lưỡi Trai Monogram Flower Denim</a>
                   </h5>
                   <p>Thiết kế tinh xảo, chất liệu cao cấp mang lại vẻ đẹp thanh lịch và cuốn hút.</p>
                   <div class="btn-left">
-                    <a href="product.html?id=11" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
+                    <a href="product.php?id=11" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
                   </div>
                 </div>
               </div>
@@ -321,17 +332,17 @@
             <div class="swiper-slide">
               <div class="banner-item image-zoom-effect">
                 <div class="image-holder">
-                  <a href="product.html?id=12">
+                  <a href="product.php?id=12">
                     <img src="images/banner-image-1.jpg" alt="product" class="img-fluid">
                   </a>
                 </div>
                 <div class="banner-content py-4">
                   <h5 class="element-title text-uppercase">
-                    <a href="product.html?id=12" class="item-anchor">Túi Speedy 18 Bandoulière</a>
+                    <a href="product.php?id=12" class="item-anchor">Túi Speedy 18 Bandoulière</a>
                   </h5>
                   <p>Thiết kế tinh xảo, chất liệu cao cấp mang lại vẻ đẹp thanh lịch và cuốn hút.</p>
                   <div class="btn-left">
-                    <a href="product.html?id=12" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
+                    <a href="product.php?id=12" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
                   </div>
                 </div>
               </div>
@@ -339,17 +350,17 @@
             <div class="swiper-slide">
               <div class="banner-item image-zoom-effect">
                 <div class="image-holder">
-                  <a href="product.html?id=13">
+                  <a href="product.php?id=13">
                     <img src="images/banner-image-2.jpg" alt="product" class="img-fluid">
                   </a>
                 </div>
                 <div class="banner-content py-4">
                   <h5 class="element-title text-uppercase">
-                    <a href="product.html?id=13" class="item-anchor">Áo Sơ Mi Denim</a>
+                    <a href="product.php?id=13" class="item-anchor">Áo Sơ Mi Denim</a>
                   </h5>
                   <p>Thiết kế tinh xảo, chất liệu cao cấp mang lại vẻ đẹp thanh lịch và cuốn hút.</p>
                   <div class="btn-left">
-                    <a href="product.html?id=13" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
+                    <a href="product.php?id=13" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
                   </div>
                 </div>
               </div>
@@ -357,17 +368,17 @@
             <div class="swiper-slide">
               <div class="banner-item image-zoom-effect">
                 <div class="image-holder">
-                  <a href="product.html?id=14">
+                  <a href="product.php?id=14">
                     <img src="images/banner-image-3.jpg" alt="product" class="img-fluid">
                   </a>
                 </div>
                 <div class="banner-content py-4">
                   <h5 class="element-title text-uppercase">
-                    <a href="product.html?id=14" class="item-anchor">Phụ Kiện Treo Túi LV Louis Bear Bee</a>
+                    <a href="product.php?id=14" class="item-anchor">Phụ Kiện Treo Túi LV Louis Bear Bee</a>
                   </h5>
                   <p>Thiết kế tinh xảo, chất liệu cao cấp mang lại vẻ đẹp thanh lịch và cuốn hút.</p>
                   <div class="btn-left">
-                    <a href="product.html?id=14" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
+                    <a href="product.php?id=14" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
                   </div>
                 </div>
               </div>
@@ -375,17 +386,17 @@
             <div class="swiper-slide">
               <div class="banner-item image-zoom-effect">
                 <div class="image-holder">
-                  <a href="product.html?id=15">
+                  <a href="product.php?id=15">
                     <img src="images/banner-image-4.jpg" alt="product" class="img-fluid">
                   </a>
                 </div>
                 <div class="banner-content py-4">
                   <h5 class="element-title text-uppercase">
-                    <a href="product.html?id=15" class="item-anchor">Ví Pocket Organizer</a>
+                    <a href="product.php?id=15" class="item-anchor">Ví Pocket Organizer</a>
                   </h5>
                   <p>Thiết kế tinh xảo, chất liệu cao cấp mang lại vẻ đẹp thanh lịch và cuốn hút.</p>
                   <div class="btn-left">
-                    <a href="product.html?id=15" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
+                    <a href="product.php?id=15" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
                   </div>
                 </div>
               </div>
@@ -393,17 +404,17 @@
             <div class="swiper-slide">
               <div class="banner-item image-zoom-effect">
                 <div class="image-holder">
-                  <a href="product.html?id=16">
+                  <a href="product.php?id=16">
                     <img src="images/banner-image-5.jpg" alt="product" class="img-fluid">
                   </a>
                 </div>
                 <div class="banner-content py-4">
                   <h5 class="element-title text-uppercase">
-                    <a href="product.html?id=16" class="item-anchor">Quần Jean Họa Tiết Monogram</a>
+                    <a href="product.php?id=16" class="item-anchor">Quần Jean Họa Tiết Monogram</a>
                   </h5>
                   <p>Thiết kế tinh xảo, chất liệu cao cấp mang lại vẻ đẹp thanh lịch và cuốn hút.</p>
                   <div class="btn-left">
-                    <a href="product.html?id=16" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
+                    <a href="product.php?id=16" class="btn-link fs-6 text-uppercase item-anchor text-decoration-none">Khám Phá Ngay</a>
                   </div>
                 </div>
               </div>
@@ -471,7 +482,7 @@
         <div class="collection-item d-flex flex-wrap my-5">
           <div class="col-md-6 column-container">
             <div class="image-holder">
-              <a href="shop.html">
+              <a href="shop.php">
                 <img src="images/single-image-2.jpg" alt="collection" class="product-image img-fluid" style="cursor:pointer;">
               </a>
             </div>
@@ -483,7 +494,7 @@
                 cảm giác thoải mái tối đa, kết hợp với các loại vải mềm mại cao cấp giúp bạn tự tin trong mọi hoàn cảnh.
               </p>
               <div class="d-flex gap-3 flex-wrap mt-3">
-                <a href="shop.html?collection=winter" class="btn btn-dark text-uppercase">Xem Toàn Bộ Bộ Sưu Tập</a>
+                <a href="shop.php?collection=winter" class="btn btn-dark text-uppercase">Xem Toàn Bộ Bộ Sưu Tập</a>
               </div>
             </div>
           </div>
@@ -496,14 +507,14 @@
     <div class="container">
       <div class="d-flex flex-wrap justify-content-between align-items-center mt-5 mb-3">
         <h4 class="text-uppercase">Sản Phẩm Của Chúng Tôi</h4>
-        <a href="shop.html" class="btn-link">Xem Tất Cả Sản Phẩm</a>
+        <a href="shop.php" class="btn-link">Xem Tất Cả Sản Phẩm</a>
       </div>
       <div class="swiper product-swiper open-up" data-aos="zoom-out">
         <div class="swiper-wrapper d-flex">
           <div class="swiper-slide">
             <div class="product-item image-zoom-effect link-effect">
               <div class="image-holder">
-                <a href="product.html?id=1">
+                <a href="product.php?id=1">
                   <img src="images/product-item-4.jpg" alt="categories" class="product-image img-fluid">
                 </a>
                 <a href="#" class="btn-icon btn-wishlist shop-wishlist-btn" data-pid="1">
@@ -513,9 +524,9 @@
                 </a>
                 <div class="product-content">
                   <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="product.html?id=1">Áo Khoác Coach Denim</a>
+                    <a href="product.php?id=1">Áo Khoác Coach Denim</a>
                   </h5>
-                  <a href="product.html?id=1" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$95.00</span></a>
+                  <a href="product.php?id=1" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$95.00</span></a>
                 </div>
               </div>
             </div>
@@ -523,7 +534,7 @@
           <div class="swiper-slide">
             <div class="product-item image-zoom-effect link-effect">
               <div class="image-holder">
-                <a href="product.html?id=2">
+                <a href="product.php?id=2">
                   <img src="images/product-item-3.jpg" alt="product" class="product-image img-fluid">
                 </a>
                 <a href="#" class="btn-icon btn-wishlist shop-wishlist-btn" data-pid="2">
@@ -533,9 +544,9 @@
                 </a>
                 <div class="product-content">
                   <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="product.html?id=2">Quần Skate Denim Cổ Điển</a>
+                    <a href="product.php?id=2">Quần Skate Denim Cổ Điển</a>
                   </h5>
-                  <a href="product.html?id=2" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$55.00</span></a>
+                  <a href="product.php?id=2" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$55.00</span></a>
                 </div>
               </div>
             </div>
@@ -543,7 +554,7 @@
           <div class="swiper-slide">
             <div class="product-item image-zoom-effect link-effect">
               <div class="image-holder">
-                <a href="product.html?id=3">
+                <a href="product.php?id=3">
                   <img src="images/product-item-5.jpg" alt="categories" class="product-image img-fluid">
                 </a>
                 <a href="#" class="btn-icon btn-wishlist shop-wishlist-btn" data-pid="3">
@@ -553,9 +564,9 @@
                 </a>
                 <div class="product-content">
                   <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="product.html?id=3">Áo Cổ Tròn Tay Dài In Gradient</a>
+                    <a href="product.php?id=3">Áo Cổ Tròn Tay Dài In Gradient</a>
                   </h5>
-                  <a href="product.html?id=3" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$65.00</span></a>
+                  <a href="product.php?id=3" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$65.00</span></a>
                 </div>
               </div>
             </div>
@@ -563,7 +574,7 @@
           <div class="swiper-slide">
             <div class="product-item image-zoom-effect link-effect">
               <div class="image-holder">
-                <a href="product.html?id=4">
+                <a href="product.php?id=4">
                   <img src="images/product-item-6.jpg" alt="categories" class="product-image img-fluid">
                 </a>
                 <a href="#" class="btn-icon btn-wishlist shop-wishlist-btn" data-pid="4">
@@ -573,9 +584,9 @@
                 </a>
                 <div class="product-content">
                   <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="product.html?id=4">Áo Thun In Monogram Gradient</a>
+                    <a href="product.php?id=4">Áo Thun In Monogram Gradient</a>
                   </h5>
-                  <a href="product.html?id=4" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$50.00</span></a>
+                  <a href="product.php?id=4" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$50.00</span></a>
                 </div>
               </div>
             </div>
@@ -583,7 +594,7 @@
           <div class="swiper-slide">
             <div class="product-item image-zoom-effect link-effect">
               <div class="image-holder">
-                <a href="product.html?id=5">
+                <a href="product.php?id=5">
                   <img src="images/product-item-9.jpg" alt="categories" class="product-image img-fluid">
                 </a>
                 <a href="#" class="btn-icon btn-wishlist shop-wishlist-btn" data-pid="5">
@@ -593,9 +604,9 @@
                 </a>
                 <div class="product-content">
                   <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="product.html?id=5">Áo Track Nylon 2 Mặt</a>
+                    <a href="product.php?id=5">Áo Track Nylon 2 Mặt</a>
                   </h5>
-                  <a href="product.html?id=5" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$70.00</span></a>
+                  <a href="product.php?id=5" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$70.00</span></a>
                 </div>
               </div>
             </div>
@@ -603,7 +614,7 @@
           <div class="swiper-slide">
             <div class="product-item image-zoom-effect link-effect">
               <div class="image-holder">
-                <a href="product.html?id=6">
+                <a href="product.php?id=6">
                   <img src="images/product-item-10.jpg" alt="categories" class="product-image img-fluid">
                 </a>
                 <a href="#" class="btn-icon btn-wishlist shop-wishlist-btn" data-pid="6">
@@ -613,9 +624,9 @@
                 </a>
                 <div class="product-content">
                   <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="product.html?id=6">Áo Cổ Tròn Tay Ngắn Chữ Ký</a>
+                    <a href="product.php?id=6">Áo Cổ Tròn Tay Ngắn Chữ Ký</a>
                   </h5>
-                  <a href="product.html?id=6" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$70.00</span></a>
+                  <a href="product.php?id=6" class="text-decoration-none" data-after="Thêm vào giỏ"><span>$70.00</span></a>
                 </div>
               </div>
             </div>
@@ -629,26 +640,6 @@
       <div class="icon-arrow icon-arrow-right"><svg width="50" height="50" viewBox="0 0 24 24">
           <use xlink:href="#arrow-right"></use>
         </svg></div>
-    </div>
-  </section>
-
-  <section class="video py-5 overflow-hidden">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="video-content open-up" data-aos="zoom-out">
-          <div class="video-bg">
-            <img src="images/video-image.jpg" alt="video" class="video-image img-fluid">
-          </div>
-          <div class="video-player">
-            <a class="youtube" href="https://www.youtube.com/embed/pjtsGzQjFM4">
-              <svg width="24" height="24" viewBox="0 0 24 24">
-                <use xlink:href="#play"></use>
-              </svg>
-              <img src="images/text-pattern.png" alt="pattern" class="text-rotate">
-            </a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -701,13 +692,13 @@
     <div class="container">
       <div class="d-flex flex-wrap justify-content-between align-items-center mt-5 mb-3">
         <h4 class="text-uppercase">Đọc Các Bài Viết Mới</h4>
-        <a href="blog.html" class="btn-link">Xem Tất Cả</a>
+        <a href="blog.php" class="btn-link">Xem Tất Cả</a>
       </div>
       <div class="row">
         <div class="col-md-4">
           <article class="post-item">
             <div class="post-image">
-              <a href="index.html">
+              <a href="index.php">
                 <img src="images/post-image1.jpg" alt="image" class="post-grid-image img-fluid">
               </a>
             </div>
@@ -717,7 +708,7 @@
                 <span class="meta-day"> 11 Thg 7, 2025</span>
               </div>
               <h5 class="post-title text-uppercase">
-                <a href="index.html">Làm thế nào để nổi bật với màu pastel</a>
+                <a href="index.php">Làm thế nào để nổi bật với màu pastel</a>
               </h5>
               <p>Một bài viết chia sẻ về cách phối đồ thật phong cách cùng những gam màu dịu dàng...</p>
             </div>
@@ -726,7 +717,7 @@
         <div class="col-md-4">
           <article class="post-item">
             <div class="post-image">
-              <a href="index.html">
+              <a href="index.php">
                 <img src="images/post-image2.jpg" alt="image" class="post-grid-image img-fluid">
               </a>
             </div>
@@ -736,7 +727,7 @@
                 <span class="meta-day"> 11 Thg 7, 2025</span>
               </div>
               <h5 class="post-title text-uppercase">
-                <a href="index.html">Top 10 xu hướng thời trang cho mùa hè</a>
+                <a href="index.php">Top 10 xu hướng thời trang cho mùa hè</a>
               </h5>
               <p>Khám phá ngay những mẫu thiết kế dẫn đầu xu hướng giúp bạn tỏa sáng trong kỳ nghỉ dưỡng...</p>
             </div>
@@ -745,7 +736,7 @@
         <div class="col-md-4">
           <article class="post-item">
             <div class="post-image">
-              <a href="index.html">
+              <a href="index.php">
                 <img src="images/post-image3.jpg" alt="image" class="post-grid-image img-fluid">
               </a>
             </div>
@@ -755,7 +746,7 @@
                 <span class="meta-day"> 11 Thg 7, 2025</span>
               </div>
               <h5 class="post-title text-uppercase">
-                <a href="index.html">Thời trang phá cách với những khoảnh khắc độc đáo</a>
+                <a href="index.php">Thời trang phá cách với những khoảnh khắc độc đáo</a>
               </h5>
               <p>Trải nghiệm sự khác biệt với những sự kết hợp tưởng chừng như không thể nhưng lại vô cùng hợp lý...</p>
             </div>
@@ -910,7 +901,7 @@
                 <a href="#" class="item-anchor">Vận chuyển & Giao hàng</a>
               </li>
               <li class="menu-item">
-                <a href="index.html" class="item-anchor">Câu hỏi thường gặp</a>
+                <a href="index.php" class="item-anchor">Câu hỏi thường gặp</a>
               </li>
             </ul>
           </div>
@@ -974,3 +965,4 @@
 </body>
 
 </html>
+
