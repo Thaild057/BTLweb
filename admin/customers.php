@@ -33,6 +33,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $msg_type = 'success';
         }
     }
+
+    if ($action === 'add_customer') {
+        $add_errors = [];
+        $fn  = trim($_POST['add_full_name'] ?? '');
+        $em  = trim($_POST['add_email'] ?? '');
+        $un  = trim($_POST['add_username'] ?? '');
+        $pw  = $_POST['add_password'] ?? '';
+        $ph  = trim($_POST['add_phone'] ?? '');
+        $ad  = trim($_POST['add_address'] ?? '');
+
+        if (!$fn)  $add_errors[] = 'Họ tên không được để trống.';
+        if (!filter_var($em, FILTER_VALIDATE_EMAIL)) $add_errors[] = 'Email không hợp lệ.';
+        if (!$un)  $add_errors[] = 'Tên đăng nhập không được để trống.';
+        if (strlen($pw) < 6) $add_errors[] = 'Mật khẩu phải từ 6 ký tự trở lên.';
+
+        if (!$add_errors) {
+            $chk = $pdo->prepare('SELECT id FROM users WHERE email = ?');
+            $chk->execute([$em]);
+            if ($chk->fetch()) $add_errors[] = 'Email này đã được sử dụng.';
+        }
+        if (!$add_errors) {
+            $chk2 = $pdo->prepare('SELECT id FROM users WHERE username = ?');
+            $chk2->execute([$un]);
+            if ($chk2->fetch()) $add_errors[] = 'Tên đăng nhập này đã tồn tại.';
+        }
+
+        if (!$add_errors) {
+            $hashed = password_hash($pw, PASSWORD_BCRYPT);
+            $pdo->prepare('INSERT INTO users (full_name,email,username,password,phone,address,role) VALUES (?,?,?,?,?,?,"USER")')
+                ->execute([$fn, $em, $un, $hashed, $ph, $ad]);
+            $msg = 'Đã thêm khách hàng <strong>' . htmlspecialchars($fn) . '</strong> thành công!';
+            $msg_type = 'success';
+        } else {
+            $msg = implode(' | ', $add_errors);
+            $msg_type = 'danger';
+            // Giữ lại dữ liệu đã nhập để mở lại modal
+            $reopen_add = true;
+            $add_old = $_POST;
+        }
+    }
 }
 
 // ── Tìm kiếm & lọc ────────────────────────────────────
@@ -164,6 +204,20 @@ td{padding:12px 14px;font-size:.84rem;vertical-align:middle;}
 .modal label{display:block;font-size:.73rem;text-transform:uppercase;letter-spacing:1.2px;color:#666;margin-bottom:6px;font-weight:600;}
 .modal select{width:100%;border:1.5px solid #ddd;padding:10px 12px;font-size:.9rem;font-family:inherit;margin-bottom:18px;}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+
+/* Modal thêm khách hàng */
+.modal-add{max-width:560px;max-height:90vh;overflow-y:auto;}
+.add-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.add-form-group{margin-bottom:16px;}
+.add-form-group label{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#777;margin-bottom:6px;}
+.add-form-group input,.add-form-group textarea{
+  width:100%;padding:9px 12px;border:1.5px solid #ddd;font-family:'Be Vietnam Pro',sans-serif;
+  font-size:.85rem;color:#333;outline:none;transition:border .2s;background:#fafafa;
+}
+.add-form-group input:focus,.add-form-group textarea:focus{border-color:var(--accent);background:#fff;}
+.add-form-group textarea{resize:vertical;min-height:70px;}
+.add-form-group small{font-size:.68rem;color:#bbb;margin-top:4px;display:block;}
+.required{color:#e74c3c;}
 </style>
 </head>
 <body>
@@ -231,6 +285,7 @@ td{padding:12px 14px;font-size:.84rem;vertical-align:middle;}
         <?php if ($search || $role): ?>
           <a href="customers.php" class="btn btn-outline">Xóa lọc</a>
         <?php endif; ?>
+        <button type="button" class="btn btn-dark" onclick="openAddModal()" style="margin-left:auto;">+ Thêm khách hàng</button>
       </div>
     </form>
 
@@ -334,6 +389,62 @@ td{padding:12px 14px;font-size:.84rem;vertical-align:middle;}
   </div>
 </div>
 
+<!-- ═══ Modal thêm khách hàng ═══ -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal modal-add">
+    <h3>➕ Thêm khách hàng mới</h3>
+    <form method="POST" action="customers.php" novalidate>
+      <input type="hidden" name="action" value="add_customer">
+
+      <div class="add-form-row">
+        <div class="add-form-group">
+          <label>Họ và tên <span class="required">*</span></label>
+          <input type="text" name="add_full_name" id="add_full_name"
+                 value="<?= htmlspecialchars($add_old['add_full_name'] ?? '') ?>"
+                 placeholder="Nguyễn Văn A" required>
+        </div>
+        <div class="add-form-group">
+          <label>Số điện thoại</label>
+          <input type="tel" name="add_phone" id="add_phone"
+                 value="<?= htmlspecialchars($add_old['add_phone'] ?? '') ?>"
+                 placeholder="0912 345 678">
+        </div>
+      </div>
+
+      <div class="add-form-group">
+        <label>Email <span class="required">*</span></label>
+        <input type="email" name="add_email" id="add_email"
+               value="<?= htmlspecialchars($add_old['add_email'] ?? '') ?>"
+               placeholder="example@gmail.com" required>
+      </div>
+
+      <div class="add-form-row">
+        <div class="add-form-group">
+          <label>Tên đăng nhập <span class="required">*</span></label>
+          <input type="text" name="add_username" id="add_username"
+                 value="<?= htmlspecialchars($add_old['add_username'] ?? '') ?>"
+                 placeholder="nguyenvana" required>
+        </div>
+        <div class="add-form-group">
+          <label>Mật khẩu <span class="required">*</span></label>
+          <input type="password" name="add_password" id="add_password" placeholder="Tối thiểu 6 ký tự" required>
+          <small>Sẽ được mã hóa tự động.</small>
+        </div>
+      </div>
+
+      <div class="add-form-group">
+        <label>Địa chỉ</label>
+        <textarea name="add_address" id="add_address" placeholder="Địa chỉ giao hàng..."><?= htmlspecialchars($add_old['add_address'] ?? '') ?></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeAddModal()">Hủy</button>
+        <button type="submit" class="btn btn-dark">💾 Lưu khách hàng</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- ═══ Form xóa ẩn ═══ -->
 <form method="POST" id="deleteForm" style="display:none;">
   <input type="hidden" name="action" value="delete">
@@ -358,6 +469,19 @@ function confirmDelete(id, name) {
   document.getElementById('delete_uid').value = id;
   document.getElementById('deleteForm').submit();
 }
+function openAddModal() {
+  document.getElementById('addModal').classList.add('open');
+}
+function closeAddModal() {
+  document.getElementById('addModal').classList.remove('open');
+}
+document.getElementById('addModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAddModal();
+});
+// Tự động mở lại modal nếu có lỗi khi submit
+<?php if (!empty($reopen_add)): ?>
+window.addEventListener('DOMContentLoaded', function(){ openAddModal(); });
+<?php endif; ?>
 </script>
 </body>
 </html>
